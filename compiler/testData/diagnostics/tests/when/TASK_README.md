@@ -44,6 +44,11 @@ Below is the approach I used for exploratory testing of **`when` feature** to id
 
 - Next steps: If I had more resource capacity, I would invest more time in deepening the exploratory testing, with a particular focus on cross-feature interactions and on edge cases, and on interactions with the IDE if I had one.
 
+## FIR Tags
+
+Despite multiple test runs, FIR tags were not generated automatically on my machine in new files.  
+After confirming with the team that this part is not critical to the core assignment, I chose not to prioritize resolving this issue in favor of focusing on diagnostic coverage.
+
 ## AI Usage Disclaimer
 
 To speed up my understanding of the project, its specifics, and its depth, I used AI tools. I also used them to validate some of my ideas and to quickly clarify certain details about errors or concepts that were not immediately clear to me within a short timeframe.  
