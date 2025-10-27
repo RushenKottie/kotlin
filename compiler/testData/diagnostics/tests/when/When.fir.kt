@@ -60,6 +60,15 @@ fun test() {
   }
 }
 
+fun bar(x: Int) = x
+fun test2(s: String) {
+    when(bar(<!ARGUMENT_TYPE_MISMATCH!>s<!>)) {
+        1 -> Unit
+        else -> 1
+    }
+}
+
+
 /* GENERATED_FIR_TAGS: additiveExpression, equalityExpression, funWithExtensionReceiver, functionDeclaration,
 integerLiteral, isExpression, localProperty, nullableType, propertyDeclaration, rangeExpression, smartcast,
 stringLiteral, whenExpression, whenWithSubject */

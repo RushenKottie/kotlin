@@ -70,6 +70,7 @@ fun inOperatorInConditionAndGuard(x: Int) {
         in 10..20 <!UNSUPPORTED_FEATURE!>if x != 10<!> -> 2
         in 100..200  <!UNSUPPORTED_FEATURE!>if x in 110..120<!> -> 3
         in 110..210  <!UNSUPPORTED_FEATURE!>if x !in 110..112<!> -> 4
+        in 1..5 if <!ARGUMENT_TYPE_MISMATCH!>x<!> in 2.0..4.0 -> 8
         in getRange(300, 400)  <!UNSUPPORTED_FEATURE!>if x != 350<!> -> 4
         in {a: Int, b: Int -> a..b}(350, 390)  <!UNSUPPORTED_FEATURE!>if x != 360<!> -> 4
         in getInt(410)..getInt(500)  <!UNSUPPORTED_FEATURE!>if x != 450<!> -> 4
@@ -112,6 +113,13 @@ fun infixFunInGuard(x: Any, y: Boolean?) {
             else -> 30
         } && x has '!'<!> -> <!DEBUG_INFO_SMARTCAST!>x<!> has '?'
         is String <!UNSUPPORTED_FEATURE!>if x isLongerThan "1" && x has '!'<!> -> <!DEBUG_INFO_SMARTCAST!>x<!> has '?'
+    }
+}
+
+fun mixedBranchesStyle(x: Any, y: Boolean?) {
+    when(x) {
+        is String if y as Boolean -> 10
+        if (<!CONDITION_TYPE_MISMATCH!>y<!>) <!SYNTAX!><!>-> 12 * 2 
     }
 }
 

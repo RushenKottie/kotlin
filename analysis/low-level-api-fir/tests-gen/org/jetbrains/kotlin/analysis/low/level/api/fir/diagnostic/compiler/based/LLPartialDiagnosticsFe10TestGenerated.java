@@ -48480,6 +48480,12 @@ public class LLPartialDiagnosticsFe10TestGenerated extends AbstractLLPartialDiag
       }
 
       @Test
+      @TestMetadata("typeCheckerBehaves.kt")
+      public void testTypeCheckerBehaves() {
+        runTest("compiler/testData/diagnostics/tests/when/typeCheckerBehaves.kt");
+      }
+
+      @Test
       @TestMetadata("TypeParameterError.kt")
       public void testTypeParameterError() {
         runTest("compiler/testData/diagnostics/tests/when/TypeParameterError.kt");
@@ -48516,6 +48522,12 @@ public class LLPartialDiagnosticsFe10TestGenerated extends AbstractLLPartialDiag
       }
 
       @Test
+      @TestMetadata("whenOnDestructuringDeclarations.kt")
+      public void testWhenOnDestructuringDeclarations() {
+        runTest("compiler/testData/diagnostics/tests/when/whenOnDestructuringDeclarations.kt");
+      }
+
+      @Test
       @TestMetadata("whenOnNothing.kt")
       public void testWhenOnNothing() {
         runTest("compiler/testData/diagnostics/tests/when/whenOnNothing.kt");
@@ -48531,6 +48543,24 @@ public class LLPartialDiagnosticsFe10TestGenerated extends AbstractLLPartialDiag
       @TestMetadata("WhenTypeDisjunctions.kt")
       public void testWhenTypeDisjunctions() {
         runTest("compiler/testData/diagnostics/tests/when/WhenTypeDisjunctions.kt");
+      }
+
+      @Test
+      @TestMetadata("whenWithAnnotations.kt")
+      public void testWhenWithAnnotations() {
+        runTest("compiler/testData/diagnostics/tests/when/whenWithAnnotations.kt");
+      }
+
+      @Test
+      @TestMetadata("whenWithConstInitializer.kt")
+      public void testWhenWithConstInitializer() {
+        runTest("compiler/testData/diagnostics/tests/when/whenWithConstInitializer.kt");
+      }
+
+      @Test
+      @TestMetadata("whenWithMixedEnums.kt")
+      public void testWhenWithMixedEnums() {
+        runTest("compiler/testData/diagnostics/tests/when/whenWithMixedEnums.kt");
       }
 
       @Test
@@ -48752,6 +48782,12 @@ public class LLPartialDiagnosticsFe10TestGenerated extends AbstractLLPartialDiag
         @TestMetadata("noSubjectVariableName.kt")
         public void testNoSubjectVariableName() {
           runTest("compiler/testData/diagnostics/tests/when/withSubjectVariable/noSubjectVariableName.kt");
+        }
+
+        @Test
+        @TestMetadata("nullableSubjectChecks.kt")
+        public void testNullableSubjectChecks() {
+          runTest("compiler/testData/diagnostics/tests/when/withSubjectVariable/nullableSubjectChecks.kt");
         }
 
         @Test

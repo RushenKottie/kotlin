@@ -34,6 +34,24 @@ fun testExtensionPropertyInWhenSubject() {
     }
 }
 
+fun testIllegalOperators() {
+    val y = 42	
+    when (<!ILLEGAL_DECLARATION_IN_WHEN_SUBJECT!>val <!VARIABLE_WITH_NO_TYPE_NO_INITIALIZER!>x<!><!><!UNRESOLVED_REFERENCE!><!SYNTAX!><!>+=<!>1 <!SYNTAX!>)<!> {
+    }
+   
+    <!EQUALITY_NOT_APPLICABLE!>when (<!ILLEGAL_DECLARATION_IN_WHEN_SUBJECT!>val <!VARIABLE_WITH_NO_TYPE_NO_INITIALIZER!>x<!><!><!SYNTAX!><!> == y<!><!SYNTAX!>)<!> {
+    }
+   
+    <!EQUALITY_NOT_APPLICABLE!>when (<!ILLEGAL_DECLARATION_IN_WHEN_SUBJECT!>val <!VARIABLE_WITH_NO_TYPE_NO_INITIALIZER!>x<!><!><!SYNTAX!><!> != y<!><!SYNTAX!>)<!>{
+    }
+   
+    <!FORBIDDEN_IDENTITY_EQUALS!>when (<!ILLEGAL_DECLARATION_IN_WHEN_SUBJECT!>val <!VARIABLE_WITH_NO_TYPE_NO_INITIALIZER!>x<!><!><!SYNTAX!><!> === y<!><!SYNTAX!>)<!>{
+    }
+   
+    when (val x = <!UNRESOLVED_REFERENCE!>x<!>*y){
+    } 
+}
+
 /* GENERATED_FIR_TAGS: equalityExpression, funWithExtensionReceiver, functionDeclaration, integerLiteral, isExpression,
 localProperty, propertyDeclaration, propertyWithExtensionReceiver, smartcast, stringLiteral, whenExpression,
 whenWithSubject */

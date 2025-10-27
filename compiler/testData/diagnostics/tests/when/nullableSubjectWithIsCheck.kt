@@ -68,6 +68,11 @@ fun testNullable(arg: UInt?) = <!NO_ELSE_IN_WHEN!>when<!> (arg) {
     <!USELESS_IS_CHECK!>is UInt<!> -> false
 }
 
+fun testRedundantNullable(arg: Int?) = when (arg <!USELESS_ELVIS_RIGHT_IS_NULL!>?: null<!>) {
+    null -> true
+    else -> false
+} 
+
 typealias NullableInt = Int?
 
 fun testTypeAliasToNullable(arg: NullableInt) = <!NO_ELSE_IN_WHEN!>when<!> (arg) {

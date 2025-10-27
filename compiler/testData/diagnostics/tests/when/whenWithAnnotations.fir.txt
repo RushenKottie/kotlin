@@ -1,0 +1,43 @@
+FILE: whenWithAnnotations.kt
+    @R|kotlin/annotation/Target|(allowedTargets = vararg(Q|kotlin/annotation/AnnotationTarget|.R|kotlin/annotation/AnnotationTarget.EXPRESSION|)) @R|kotlin/annotation/Retention|(value = Q|kotlin/annotation/AnnotationRetention|.R|kotlin/annotation/AnnotationRetention.SOURCE|) public final annotation class ExpAnn : R|kotlin/Annotation| {
+        public constructor(): R|ExpAnn| {
+            super<R|kotlin/Any|>()
+        }
+
+    }
+    @R|kotlin/annotation/Target|(allowedTargets = vararg(Q|kotlin/annotation/AnnotationTarget|.R|kotlin/annotation/AnnotationTarget.LOCAL_VARIABLE|)) @R|kotlin/annotation/Retention|(value = Q|kotlin/annotation/AnnotationRetention|.R|kotlin/annotation/AnnotationRetention.SOURCE|) public final annotation class VarAnn : R|kotlin/Annotation| {
+        public constructor(): R|VarAnn| {
+            super<R|kotlin/Any|>()
+        }
+
+    }
+    public final fun test(): R|kotlin/Int?| {
+        when (lval <when-subject>: R|kotlin/Unit| = R|kotlin/io/println|()) {
+            ==($subj$, Q|kotlin/Unit|) ->  {
+                ^test Int(1)
+            }
+        }
+
+    }
+    public final fun test1(x: R|kotlin/Int|): R|kotlin/Int?| {
+        ^test1 when (@R|ExpAnn|() lval y: R|kotlin/Int| = R|<local>/x|.R|kotlin/Int.div|(Int(2))) {
+            ==($subj$, Int(2)) ->  {
+                R|<local>/x|
+            }
+            else ->  {
+                Null(null)
+            }
+        }
+
+    }
+    public final fun test2(): R|kotlin/Unit| {
+        when (@R|VarAnn|() lval y: R|kotlin/Int| = Int(12)) {
+            ==($subj$, Int(1)) ->  {
+                Int(1)
+            }
+            else ->  {
+                Int(0)
+            }
+        }
+
+    }

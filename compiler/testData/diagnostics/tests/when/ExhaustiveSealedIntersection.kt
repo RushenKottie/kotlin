@@ -106,6 +106,20 @@ fun testIntersection(both: B): Int {
     return i
 }
 
+// These tests are taken from issue KT-79954, the diagnostics should fail upon issue fix
+// Otherwise remove this comment if issue will be marked "As Designed"
+fun testIntersectionByValue(both: Any): Int {
+    require(both is A && both is B)
+    return <!NO_ELSE_IN_WHEN!>when<!>(both) {
+        is SubAandB -> 1
+    }
+}
+
+fun <T> testIntersectionParamType(both: T): Int where T : A, T : B {
+    return <!NO_ELSE_IN_WHEN!>when<!>(both) {
+        is SubAandB -> 1 
+  }
+}
 /* GENERATED_FIR_TAGS: additiveExpression, assignment, classDeclaration, functionDeclaration, integerLiteral,
 interfaceDeclaration, intersectionType, isExpression, localProperty, propertyDeclaration, sealed, smartcast,
 whenExpression, whenWithSubject */
